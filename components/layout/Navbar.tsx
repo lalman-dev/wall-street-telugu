@@ -2,16 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { NAV_LINKS, TELEGRAM_URL } from "@/lib/site";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Market", href: "#market" },
-  { label: "Education", href: "#education" },
-  { label: "Community", href: "#community" },
-];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -62,8 +55,8 @@ export default function Navbar() {
             </span>
           </a>
 
-          <ul className="hidden items-center gap-10 lg:flex">
-            {LINKS.map((l) => (
+          <ul className="hidden items-center gap-8 xl:flex">
+            {NAV_LINKS.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
@@ -78,17 +71,19 @@ export default function Navbar() {
 
           <div className="flex items-center gap-4">
             <a
-              href="#education"
-              className="hidden border border-gold/40 px-5 py-2.5 text-[0.68rem] uppercase tracking-[0.22em] text-champagne transition-colors duration-300 hover:bg-gold hover:text-bg lg:inline-block"
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden border border-gold/40 px-5 py-2.5 text-[0.68rem] uppercase tracking-[0.22em] text-champagne transition-colors duration-300 hover:bg-gold hover:text-bg xl:inline-block"
             >
-              Watch Content
+              Join Telegram
             </a>
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="relative h-10 w-10 lg:hidden"
+              className="relative h-10 w-10 xl:hidden"
             >
               <span
                 className={`absolute left-2 right-2 h-px bg-ink transition-all duration-500 ${
@@ -113,11 +108,11 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-40 flex flex-col justify-center bg-bg/95 px-[var(--page-padding)] backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-center bg-bg/95 px-[var(--page-padding)] backdrop-blur-2xl xl:hidden"
           >
             <div className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-gold/15 blur-[110px]" />
             <ul className="relative space-y-2">
-              {LINKS.map((l, i) => (
+              {NAV_LINKS.map((l, i) => (
                 <motion.li
                   key={l.href}
                   initial={{ opacity: 0, y: 30 }}
@@ -139,14 +134,16 @@ export default function Navbar() {
               ))}
             </ul>
             <motion.a
-              href="#education"
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
               className="relative mt-10 inline-block self-start bg-gold px-7 py-4 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-bg"
             >
-              Watch Content
+              Join Telegram
             </motion.a>
           </motion.div>
         )}

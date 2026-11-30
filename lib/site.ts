@@ -1,26 +1,27 @@
-// ─────────────────────────────────────────────────────────────
-// Central site config. Fill these in as real info becomes available.
-// ─────────────────────────────────────────────────────────────
+export const YOUTUBE_URL = "https://youtube.com/@wallstreet_telugu1";
+export const TELEGRAM_URL = "https://t.me/+lugnh0D181NjYmY1";
+export const INSTAGRAM_URL = "https://www.instagram.com/wallstreet_telugu1";
 
-// TODO: replace with the real YouTube channel URL
-export const YOUTUBE_URL = "https://www.youtube.com";
+export const WHATSAPP_NUMBER = "000000000000";
+export const BROKER_URL = "#support";
+export const SUPPORT_EMAIL = "contact@wallstreettelugu.com";
 
-// Social links: any entry with an empty href is hidden automatically.
+export const waLink = (text: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
 export const SOCIALS = [
   { label: "YouTube", href: YOUTUBE_URL },
-  { label: "Instagram", href: "" }, // TODO
-  { label: "Telegram", href: "" }, // TODO
-  { label: "X", href: "" }, // TODO
+  { label: "Telegram", href: TELEGRAM_URL },
+  { label: "Instagram", href: INSTAGRAM_URL },
 ];
 
-// Real videos only. Add { id: "YOUTUBE_VIDEO_ID", title: "Real title" }
-// and they appear in the Education section automatically.
 export const VIDEOS: { id: string; title: string }[] = [];
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Market", href: "#market" },
+  { label: "Performance", href: "#performance" },
+  { label: "Services", href: "#services" },
   { label: "Education", href: "#education" },
-  { label: "Community", href: "#community" },
+  { label: "Support", href: "#support" },
 ];

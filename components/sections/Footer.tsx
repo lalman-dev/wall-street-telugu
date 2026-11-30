@@ -65,11 +65,20 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-start md:justify-between">
-          <p className="max-w-2xl text-xs leading-6 text-muted">
-            Trading involves risk. Educational content is provided for
-            informational purposes only and should not be considered financial
-            advice. Always conduct your own research and manage your risk.
-          </p>
+          <div className="max-w-2xl space-y-3 text-xs leading-6 text-muted">
+            <p>
+              Trading involves risk. Educational content is provided for
+              informational purposes only and should not be considered financial
+              advice. Always conduct your own research and manage your risk.
+            </p>
+            <p>
+              Risk disclosure: historical performance shown on this website is
+              not a guarantee or indication of future results. VIP and copy
+              trading services involve substantial risk, including the loss of
+              all invested capital. Some links may be referral links through
+              which a commission may be earned.
+            </p>
+          </div>
           <div className="flex shrink-0 flex-col gap-3 text-xs text-muted md:items-end">
             <p>© {YEAR} Wall Street Telugu. All rights reserved.</p>
             <a

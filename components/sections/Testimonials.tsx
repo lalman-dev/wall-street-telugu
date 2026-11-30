@@ -1,0 +1,157 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Eyebrow, MaskLine, Reveal } from "@/components/ui/Reveal";
+import ImageSlot from "../ui/ImageSlot";
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+// SAMPLE CONTENT: replace with real, permissioned testimonials.
+const QUOTES = [
+  {
+    q: "The live sessions made risk management finally make sense to me.",
+    n: "Community member",
+    r: "Sample testimonial",
+  },
+  {
+    q: "Clear explanations, no hype. I understand why a setup is taken, not just what to click.",
+    n: "Community member",
+    r: "Sample testimonial",
+  },
+  {
+    q: "The free community was the perfect place to start learning before going further.",
+    n: "Community member",
+    r: "Sample testimonial",
+  },
+  {
+    q: "Seeing wins and losses discussed openly is what built my trust.",
+    n: "Community member",
+    r: "Sample testimonial",
+  },
+];
+
+const PHOTOS = [1, 2, 3, 4];
+
+export default function Testimonials() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(
+      () => setI((v) => (v + 1) % QUOTES.length),
+      7000,
+    );
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  const q = QUOTES[i];
+
+  return (
+    <section
+      id="testimonials"
+      className="relative border-t border-line bg-bg-2/50 py-24 lg:py-36"
+    >
+      <div className="container-premium">
+        <Reveal>
+          <Eyebrow>Community Voices</Eyebrow>
+        </Reveal>
+        <h2 className="mt-6 font-display text-[clamp(2.4rem,5vw,4.5rem)] font-medium leading-[1] tracking-[-0.015em] text-ink">
+          <MaskLine>What the community</MaskLine>
+          <MaskLine delay={0.1} className="text-shimmer italic">
+            says.
+          </MaskLine>
+        </h2>
+
+        <div className="mt-16 grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <div
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            <span
+              aria-hidden
+              className="block font-display text-8xl leading-none text-gold/50"
+            >
+              &ldquo;
+            </span>
+            <div className="min-h-[13rem]">
+              <AnimatePresence mode="wait">
+                <motion.figure
+                  key={i}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                >
+                  <blockquote className="font-display text-[clamp(1.6rem,2.8vw,2.5rem)] leading-[1.25] text-ink">
+                    {q.q}
+                  </blockquote>
+                  <figcaption className="mt-8 flex items-center gap-4">
+                    <span className="grid h-11 w-11 place-items-center border border-gold/40 font-display text-lg text-champagne">
+                      {q.n[0]}
+                    </span>
+                    <span>
+                      <span className="block text-sm text-ink">{q.n}</span>
+                      <span className="block text-[0.58rem] tracking-[0.3em] text-gold">
+                        {q.r.toUpperCase()}
+                      </span>
+                    </span>
+                  </figcaption>
+                </motion.figure>
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-10 flex items-center gap-6">
+              <button
+                type="button"
+                aria-label="Previous"
+                onClick={() =>
+                  setI((v) => (v - 1 + QUOTES.length) % QUOTES.length)
+                }
+                className="grid h-11 w-11 place-items-center border border-line text-ink transition-colors hover:border-gold hover:text-champagne"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                aria-label="Next"
+                onClick={() => setI((v) => (v + 1) % QUOTES.length)}
+                className="grid h-11 w-11 place-items-center border border-line text-ink transition-colors hover:border-gold hover:text-champagne"
+              >
+                →
+              </button>
+              <div className="flex gap-2">
+                {QUOTES.map((_, k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-label={`Testimonial ${k + 1}`}
+                    onClick={() => setI(k)}
+                    className={`h-px transition-all duration-500 ${k === i ? "w-10 bg-gold" : "w-5 bg-white/20"}`}
+                  />
+                ))}
+              </div>
+            </div>
+            <p className="mt-8 text-[0.58rem] tracking-[0.25em] text-muted">
+              SAMPLE CONTENT · REPLACE WITH REAL, PERMISSIONED TESTIMONIALS
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {PHOTOS.map((p, k) => (
+              <Reveal key={p} delay={k * 0.08} className={k % 2 ? "mt-8" : ""}>
+                <ImageSlot
+                  src={`/images/community/${p}.webp`}
+                  alt="Community moment"
+                  label="COMMUNITY PHOTO"
+                  className="aspect-[4/5] border border-line"
+                />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

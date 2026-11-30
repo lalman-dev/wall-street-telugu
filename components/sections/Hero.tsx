@@ -12,6 +12,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { TraderChart, Crosshair } from "./TraderChart";
+import { TELEGRAM_URL, YOUTUBE_URL } from "@/lib/site";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -232,10 +233,12 @@ export default function Hero() {
 
           <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">
             <a
-              href="#about"
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-shine group relative inline-flex items-center gap-3 overflow-hidden bg-linear-to-b from-champagne to-gold px-8 py-4 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-bg transition-transform duration-500 hover:-translate-y-0.5"
             >
-              Explore My Journey
+              Join Free Telegram
               <svg
                 width="16"
                 height="10"
@@ -251,7 +254,9 @@ export default function Hero() {
               </svg>
             </a>
             <a
-              href="#education"
+              href={YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 border border-white/15 px-8 py-4 text-[0.7rem] uppercase tracking-[0.22em] text-ink transition-colors duration-500 hover:border-gold/60 hover:text-champagne"
             >
               <svg
@@ -262,7 +267,7 @@ export default function Hero() {
               >
                 <path d="M0 0l11 6-11 6z" />
               </svg>
-              Watch Videos
+              Watch Live Trading
             </a>
           </motion.div>
         </motion.div>

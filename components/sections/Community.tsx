@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Eyebrow, MaskLine, Reveal } from "@/components/ui/Reveal";
-import { YOUTUBE_URL } from "@/lib/site";
+import { TELEGRAM_URL } from "@/lib/site";
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 function rng(seed: number) {
@@ -189,12 +189,12 @@ export default function Community() {
               className="wst-ring pointer-events-none absolute inset-0 border border-gold/50"
             />
             <a
-              href={YOUTUBE_URL}
+              href={TELEGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-shine group relative inline-flex items-center gap-4 overflow-hidden bg-linear-to-b from-champagne to-gold px-10 py-5 text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-bg transition-transform duration-500 hover:-translate-y-0.5"
             >
-              Follow &amp; Watch on YouTube
+              Join the Free Telegram Community
               <svg
                 width="16"
                 height="10"

@@ -1,0 +1,94 @@
+import { NAV_LINKS, SOCIALS } from "@/lib/site";
+
+const YEAR = 2026;
+
+export default function Footer() {
+  const socials = SOCIALS.filter((s) => s.href);
+
+  return (
+    <footer className="relative overflow-hidden border-t border-line bg-bg">
+      <div className="container-premium pt-20">
+        <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <a href="#home" className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center border border-gold/50 font-display text-lg text-champagne">
+                W
+              </span>
+              <span className="text-[0.7rem] font-medium tracking-[0.34em] text-ink">
+                WALL STREET <span className="text-gold">TELUGU</span>
+              </span>
+            </a>
+            <p className="mt-6 max-w-xs text-[0.62rem] leading-6 tracking-[0.3em] text-muted">
+              TRADING • EDUCATION • MARKET INSIGHTS
+            </p>
+          </div>
+
+          <nav aria-label="Footer">
+            <p className="text-[0.62rem] tracking-[0.35em] text-gold">
+              NAVIGATE
+            </p>
+            <ul className="mt-6 space-y-3">
+              {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="text-sm text-muted transition-colors duration-300 hover:text-champagne"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {socials.length > 0 && (
+            <div>
+              <p className="text-[0.62rem] tracking-[0.35em] text-gold">
+                FOLLOW
+              </p>
+              <ul className="mt-6 space-y-3">
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-muted transition-colors duration-300 hover:text-champagne"
+                    >
+                      {s.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-16 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-start md:justify-between">
+          <p className="max-w-2xl text-xs leading-6 text-muted">
+            Trading involves risk. Educational content is provided for
+            informational purposes only and should not be considered financial
+            advice. Always conduct your own research and manage your risk.
+          </p>
+          <div className="flex shrink-0 flex-col gap-3 text-xs text-muted md:items-end">
+            <p>© {YEAR} Wall Street Telugu. All rights reserved.</p>
+            <a
+              href="#home"
+              className="tracking-[0.25em] text-gold transition-colors hover:text-champagne"
+            >
+              BACK TO TOP ↑
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p
+        aria-hidden
+        className="pointer-events-none mt-10 select-none whitespace-nowrap text-center font-display text-[clamp(2.5rem,11.5vw,12rem)] leading-[0.85] text-transparent"
+        style={{ WebkitTextStroke: "1px rgba(234,231,224,0.09)" }}
+      >
+        WALL STREET TELUGU
+      </p>
+    </footer>
+  );
+}

@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Eyebrow, MaskLine, Reveal } from "@/components/ui/Reveal";
-import ImageSlot from "../ui/ImageSlot";
+import ImageSlot from "@/components/ui/ImageSlot";
+import { MockPnl, MockTrades, MockStatement } from "@/components/ui/Mocks";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -135,15 +136,18 @@ const TRADES: {
 const PROOFS = [
   {
     src: "/images/proof/pnl-1.webp",
-    caption: "P&L screenshot, add a dated image",
+    caption: "Sample P&L statement",
+    mock: <MockPnl />,
   },
   {
     src: "/images/proof/pnl-2.webp",
-    caption: "Trade execution, add a dated image",
+    caption: "Sample trade execution",
+    mock: <MockTrades />,
   },
   {
     src: "/images/proof/pnl-3.webp",
-    caption: "Account statement, add a dated image",
+    caption: "Sample account summary",
+    mock: <MockStatement />,
   },
 ];
 
@@ -498,10 +502,11 @@ export default function Performance() {
                     src={p.src}
                     alt={p.caption}
                     label={p.caption.toUpperCase()}
+                    fallback={p.mock}
                     className="aspect-[4/3] border border-line transition-colors duration-500 group-hover:border-gold/50"
                   />
                   <p className="mt-3 text-[0.6rem] tracking-[0.25em] text-muted transition-colors group-hover:text-champagne">
-                    VIEW LARGER ↗
+                    {p.caption.toUpperCase()} · VIEW LARGER ↗
                   </p>
                 </button>
               </Reveal>
@@ -538,6 +543,7 @@ export default function Performance() {
                 src={PROOFS[lightbox].src}
                 alt={PROOFS[lightbox].caption}
                 label={PROOFS[lightbox].caption.toUpperCase()}
+                fallback={PROOFS[lightbox].mock}
                 className="aspect-[4/3] border border-line"
               />
             </div>

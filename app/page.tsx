@@ -1,8 +1,11 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/sections/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import ScrollProgress from "@/components/ui/ScrollProgress";
+import Cursor from "@/components/ui/Cursor";
 import Hero from "@/components/sections/Hero";
 import Credibility from "@/components/sections/Credibility";
+import MarketStory from "@/components/sections/MarketStory";
 import MarketSnapshot from "@/components/sections/MarketSnapshot";
 import About from "@/components/sections/About";
 import Philosophy from "@/components/sections/Philosophy";
@@ -17,10 +20,13 @@ import Community from "@/components/sections/Community";
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
+      <Cursor />
       <Navbar />
       <main>
         <Hero />
         <Credibility />
+        <MarketStory />
         <MarketSnapshot />
         <About />
         <Philosophy />

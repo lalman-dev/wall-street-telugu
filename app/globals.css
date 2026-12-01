@@ -24,6 +24,7 @@
   --color-line: var(--line);
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-telugu: var(--font-noto-telugu), "Noto Serif Telugu", serif;
 }
 
 * {

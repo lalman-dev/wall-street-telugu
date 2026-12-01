@@ -143,7 +143,6 @@ function VideoShowcase() {
   const [playing, setPlaying] = useState(false);
   const v = VIDEOS[active];
 
-  // No video IDs yet: a poster that opens the channel (never a broken embed).
   if (!v) {
     return (
       <div className="grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:gap-14">
@@ -220,7 +219,6 @@ function VideoShowcase() {
               aria-label={`Play ${v.title}`}
               className="group absolute inset-0 grid place-items-center"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
                 alt=""
@@ -257,7 +255,6 @@ function VideoShowcase() {
                 className={`group flex w-full items-center gap-4 border-b border-line py-4 text-left transition-colors ${active === i ? "bg-white/[0.02]" : "hover:bg-white/[0.02]"}`}
               >
                 <span className="relative block aspect-video w-32 shrink-0 overflow-hidden border border-line">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`}
                     alt=""
@@ -366,7 +363,6 @@ export default function Education() {
             </ul>
           </Reveal>
 
-          {/* Detail panel */}
           <Reveal delay={0.15}>
             <div
               className="relative aspect-[8/5] overflow-hidden border border-line bg-bg/60"

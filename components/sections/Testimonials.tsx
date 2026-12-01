@@ -8,7 +8,6 @@ import { Avatar, MockChat, MockLive, MockMembers, MockSkyline } from "@/componen
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-// SAMPLE CONTENT: replace with real, permissioned testimonials.
 const QUOTES = [
   { q: "The live sessions made risk management finally make sense to me.", n: "Community member", r: "Sample testimonial" },
   { q: "Clear explanations, no hype. I understand why a setup is taken, not just what to click.", n: "Community member", r: "Sample testimonial" },

@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 type Props = {
-  /** 0 → 1, written by the scroll section; the scene reads it every frame */
   progress: React.MutableRefObject<number>;
   onUnsupported?: () => void;
 };
@@ -56,7 +55,6 @@ export default function MarketScene({ progress, onUnsupported }: Props) {
     scene.fog = new THREE.Fog(0x080909, 22, 58);
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 140);
 
-    // Lighting: warm key, gold rim, soft hemisphere fill
     scene.add(new THREE.HemisphereLight(0xe1c786, 0x080909, 0.9));
     const key = new THREE.DirectionalLight(0xffe2a8, 2.6);
     key.position.set(-10, 18, 14);
@@ -65,7 +63,6 @@ export default function MarketScene({ progress, onUnsupported }: Props) {
     rim.position.set(14, 6, -16);
     scene.add(rim);
 
-    // Candles (bodies + wicks) as instanced meshes
     const bodyGeo = new THREE.BoxGeometry(0.62, 1, 0.62);
     bodyGeo.translate(0, 0.5, 0);
     const bodyMat = new THREE.MeshStandardMaterial({
@@ -91,7 +88,6 @@ export default function MarketScene({ progress, onUnsupported }: Props) {
     wicks.frustumCulled = false;
     scene.add(bodies, wicks);
 
-    // Floor grid
     const grid = new THREE.GridHelper(70, 70, 0xc6a15b, 0x3a3a38);
     const gridMat = grid.material as THREE.LineBasicMaterial;
     gridMat.transparent = true;
@@ -99,7 +95,6 @@ export default function MarketScene({ progress, onUnsupported }: Props) {
     grid.position.y = -0.02;
     scene.add(grid);
 
-    // Target / stop planes (the "risk" chapter)
     const disposables: { dispose: () => void }[] = [];
     const makePlane = (color: number, y: number) => {
       const geo = new THREE.PlaneGeometry(COLS * SX + 4, ROWS * SZ + 4);
@@ -127,7 +122,6 @@ export default function MarketScene({ progress, onUnsupported }: Props) {
     const target = makePlane(0xc6a15b, 5.2);
     const stop = makePlane(0xc47870, 0.9);
 
-    // Floating gold dust
     const DUST = small ? 160 : 320;
     const pos = new Float32Array(DUST * 3);
     for (let i = 0; i < DUST; i++) {
@@ -148,7 +142,6 @@ export default function MarketScene({ progress, onUnsupported }: Props) {
     const dust = new THREE.Points(dustGeo, dustMat);
     scene.add(dust);
 
-    // Camera path
     const camCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-6, 17, 30),
       new THREE.Vector3(-17, 9.5, 23),

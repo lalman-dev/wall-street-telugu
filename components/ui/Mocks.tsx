@@ -1,6 +1,3 @@
-// Illustrative mock visuals. Every one is clearly marked SAMPLE and is only shown
-// until a real image file is added at the matching /public/images/... path.
-
 function Sample() {
   return (
     <>
@@ -44,8 +41,6 @@ const Silhouette = ({ className = "" }: { className?: string }) => (
     <path d="M4 22c0-5 3.5-8 8-8s8 3 8 8z" />
   </svg>
 );
-
-/* ── Proof screenshots ── */
 
 export function MockPnl() {
   const rows = [
@@ -212,8 +207,6 @@ export function MockStatement() {
     </Frame>
   );
 }
-
-/* ── Community tiles ── */
 
 export function MockChat() {
   const msgs = [
@@ -465,7 +458,6 @@ export function MockSkyline() {
   );
 }
 
-/* ── Testimonial avatar ── */
 
 export function Avatar({ i }: { i: number }) {
   const hues = ["#C6A15B", "#E1C786", "#8c7440", "#a98642"];

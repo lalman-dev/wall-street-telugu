@@ -64,7 +64,6 @@ export default function About() {
                 style={{ y }}
                 className="absolute inset-x-0 -top-[8%] h-[116%]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   ref={(el) => {
                     if (el && el.complete && el.naturalWidth === 0)
@@ -83,8 +82,7 @@ export default function About() {
             DUBAI · UAE
           </p>
         </Reveal>
-
-        {/* Copy */}
+        
         <div>
           <Reveal>
             <Eyebrow>About</Eyebrow>

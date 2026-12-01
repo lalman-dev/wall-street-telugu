@@ -15,7 +15,6 @@ function rng(seed: number) {
   };
 }
 
-// Deterministic skyline + lit windows (viewBox 1440 × 300)
 const { BUILDINGS, WINDOWS } = (() => {
   const r = rng(5);
   const b: { x: number; w: number; h: number }[] = [];
@@ -89,9 +88,7 @@ export default function Community() {
           />
         ))}
 
-        {/* Optional real photo: /public/images/dubai-night.webp */}
         {photo !== "none" && (
-          // eslint-disable-next-line @next/next/no-img-element
           <img
             ref={(el) => {
               if (el && el.complete)
@@ -107,7 +104,6 @@ export default function Community() {
           />
         )}
 
-        {/* CSS skyline fallback */}
         {photo !== "ok" && (
           <svg
             viewBox="0 0 1440 300"

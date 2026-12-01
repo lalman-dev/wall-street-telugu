@@ -6,7 +6,6 @@ import { Eyebrow, MaskLine, Reveal } from "@/components/ui/Reveal";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-// DEMO DATA — not live. Replace with a real feed later.
 const MARKETS = [
   {
     symbol: "XAU/USD",

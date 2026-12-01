@@ -18,7 +18,6 @@ function rng(seed: number) {
   };
 }
 
-// ── DEMO DATA: replace with verified statements / real history ──
 const DAYS = 252;
 const SERIES: number[] = (() => {
   const r = rng(21);

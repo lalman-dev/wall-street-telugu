@@ -29,7 +29,6 @@ export function Reveal({
   );
 }
 
-/** One headline line that slides up from behind a mask when scrolled into view */
 export function MaskLine({
   children,
   delay = 0,
@@ -40,7 +39,6 @@ export function MaskLine({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  // Observe the outer (unclipped) wrapper, not the translated inner text
   const inView = useInView(ref, { once: true, margin: "-60px" });
   return (
     <span ref={ref} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">

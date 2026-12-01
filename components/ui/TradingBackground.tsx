@@ -5,10 +5,8 @@ import { motion } from "framer-motion";
 export default function TradingBackground() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Ambient gold light */}
       <div className="absolute right-[-10%] top-[15%] h-[600px] w-[600px] rounded-full bg-gold/[0.07] blur-[140px]" />
 
-      {/* Trading grid */}
       <div
         className="absolute inset-0 opacity-[0.12]"
         style={{
@@ -20,14 +18,12 @@ export default function TradingBackground() {
         }}
       />
 
-      {/* Chart */}
       <svg
         className="absolute inset-0 h-full w-full"
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
         fill="none"
       >
-        {/* Main chart glow */}
         <path
           d="M0 700 L120 630 L210 680 L330 530 L430 590 L550 420 L660 480 L780 320 L890 400 L1010 250 L1120 340 L1240 180 L1360 260 L1440 130"
           stroke="#D4A437"
@@ -38,7 +34,6 @@ export default function TradingBackground() {
           filter="blur(14px)"
         />
 
-        {/* Main chart line */}
         <motion.path
           d="M0 700 L120 630 L210 680 L330 530 L430 590 L550 420 L660 480 L780 320 L890 400 L1010 250 L1120 340 L1240 180 L1360 260 L1440 130"
           stroke="url(#chartGradient)"
@@ -49,8 +44,6 @@ export default function TradingBackground() {
           animate={{ pathLength: 1, opacity: 0.65 }}
           transition={{ duration: 3, ease: [0.22, 1, 0.36, 1] }}
         />
-
-        {/* Gradient */}
         <defs>
           <linearGradient
             id="chartGradient"
@@ -66,7 +59,6 @@ export default function TradingBackground() {
           </linearGradient>
         </defs>
 
-        {/* Chart nodes */}
         {[
           [330, 530],
           [550, 420],
@@ -91,11 +83,7 @@ export default function TradingBackground() {
           />
         ))}
       </svg>
-
-      {/* Vignette */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#050505_100%)] opacity-70" />
-
-      {/* Fade the chart behind the text */}
       <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/70 to-transparent" />
     </div>
   );

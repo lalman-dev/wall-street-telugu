@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-/** Gold ring that follows the pointer and grows over interactive elements (desktop only). */
 export default function Cursor() {
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);

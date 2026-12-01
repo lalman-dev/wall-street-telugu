@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-/** Real image if the file exists, otherwise a fallback (mock visual or tidy placeholder). */
 export default function ImageSlot({
   src,
   alt,
@@ -34,7 +33,6 @@ export default function ImageSlot({
           </div>
         ))
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           ref={(el) => {
             if (el && el.complete && el.naturalWidth === 0) setFailed(true);

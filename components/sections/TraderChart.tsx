@@ -227,7 +227,6 @@ export function TraderChart() {
         />
       </svg>
 
-      {/* Labels (HTML so text never distorts) */}
       <motion.div
         className="absolute inset-0 hidden lg:block"
         initial={{ opacity: 0 }}
@@ -265,7 +264,7 @@ export function TraderChart() {
           RISK 1 : REWARD {RR}
         </span>
 
-        {/* Live price chip (demo) */}
+        {/* Live price chip */}
         <span
           className="absolute flex -translate-x-full -translate-y-[170%] items-center gap-2 border border-line bg-bg/75 px-3 py-1.5 text-[0.6rem] tracking-[0.2em] text-ink backdrop-blur-sm"
           style={{
@@ -289,7 +288,6 @@ export function TraderChart() {
   );
 }
 
-/** Cursor-following crosshair with a price tag (demo scale) */
 export function Crosshair({
   x,
   y,

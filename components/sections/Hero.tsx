@@ -63,7 +63,6 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const [imgFailed, setImgFailed] = useState(false);
 
-  // Mouse-driven parallax + spotlight
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const spotX = useMotionValue(0);
@@ -76,7 +75,6 @@ export default function Hero() {
   const py = useTransform(sy, [-1, 1], [-10, 10]);
   const spotlight = useMotionTemplate`radial-gradient(520px circle at ${spotX}px ${spotY}px, rgba(198,161,91,0.10), transparent 65%)`;
 
-  // Scroll-driven depth
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -105,7 +103,6 @@ export default function Hero() {
       onMouseLeave={() => glow.set(0)}
       className="relative isolate min-h-svh overflow-hidden bg-bg"
     >
-      {/* ── Atmosphere ── */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="animate-glow absolute right-[12%] top-[15%] h-[85vh] w-[85vh] rounded-full bg-gold/[0.14] blur-[150px]" />
         <div className="absolute -bottom-[25%] -left-[15%] h-[70vh] w-[70vh] rounded-full bg-gold/[0.05] blur-[160px]" />
@@ -128,7 +125,6 @@ export default function Hero() {
           />
         ))}
 
-        {/* Cursor spotlight */}
         {!reduce && (
           <motion.div
             className="absolute inset-0 hidden lg:block"
@@ -137,7 +133,6 @@ export default function Hero() {
         )}
       </div>
 
-      {/* ── Portrait ── */}
       <motion.div
         style={{ y: portraitY }}
         className="absolute inset-y-0 right-0 w-full lg:right-[3%] lg:w-[58%]"
@@ -164,7 +159,6 @@ export default function Hero() {
               {imgFailed ? (
                 <PortraitFallback />
               ) : (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   ref={(el) => {
                     if (el && el.complete && el.naturalWidth === 0)
@@ -184,7 +178,6 @@ export default function Hero() {
 
       {!reduce && <Crosshair x={spotX} y={spotY} visible={glowSpring} />}
 
-      {/* ── Content ── */}
       <motion.div
         style={{ y: reduce ? 0 : contentY, opacity: contentOpacity }}
         className="container-premium relative z-10 flex min-h-[100svh] flex-col justify-end pb-32 pt-32 lg:justify-center lg:pb-28"

@@ -23,10 +23,28 @@ const inter = Inter({
   display: "swap",
 });
 
+const SITE_URL = "https://wall-street-telugu1.vercel.app";
+const TITLE = "Wall Street Telugu | Trade With Strategy";
+const DESCRIPTION =
+  "Trade with strategy. Grow with discipline. Trading education, market insights and mindset from Wall Street Telugu.";
+
 export const metadata: Metadata = {
-  title: "Wall Street Telugu | Trade With Strategy",
-  description:
-    "Trade with strategy. Grow with discipline. Trading education, market insights and mindset from Wall Street Telugu.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+    siteName: "Wall Street Telugu",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {

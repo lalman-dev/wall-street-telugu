@@ -103,11 +103,11 @@ export default function Hero() {
       ref={sectionRef}
       onMouseMove={onMove}
       onMouseLeave={() => glow.set(0)}
-      className="relative isolate min-h-[100svh] overflow-hidden bg-bg"
+      className="relative isolate min-h-svh overflow-hidden bg-bg"
     >
       {/* ── Atmosphere ── */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="animate-glow absolute -right-[12%] -top-[15%] h-[85vh] w-[85vh] rounded-full bg-gold/[0.14] blur-[150px]" />
+        <div className="animate-glow absolute right-[12%] top-[15%] h-[85vh] w-[85vh] rounded-full bg-gold/[0.14] blur-[150px]" />
         <div className="absolute -bottom-[25%] -left-[15%] h-[70vh] w-[70vh] rounded-full bg-gold/[0.05] blur-[160px]" />
 
         <TraderChart />
@@ -198,6 +198,12 @@ export default function Hero() {
           <motion.div variants={fadeUp} className="flex items-center gap-4">
             <span className="h-px w-10 bg-gold" />
             <div>
+              <p
+                lang="te"
+                className="mb-2 font-telugu text-[1.4rem] leading-none text-champagne sm:text-[1.6rem]"
+              >
+                వాల్ స్ట్రీట్ తెలుగు
+              </p>
               <p className="text-[0.68rem] font-medium tracking-[0.38em] text-gold">
                 WALL STREET TELUGU
               </p>

@@ -314,7 +314,7 @@ export function Crosshair({
         style={{ y }}
         className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/20 to-transparent"
       />
-      <motion.div style={{ y }} className="absolute right-0 top-0">
+      <motion.div style={{ y }} className="absolute right-4 top-0">
         <motion.span className="block -translate-y-1/2 bg-gold px-2 py-1 text-[0.6rem] font-medium tracking-[0.1em] text-bg">
           {price}
         </motion.span>

@@ -72,7 +72,7 @@ function Chapter({
         <br />
         <span className="text-shimmer italic">{c.accent}</span>
       </h3>
-      <p className="mt-6 max-w-md text-[0.95rem] leading-7 text-muted">
+      <p className="mt-6 max-w-md text-[0.95rem] leading-7 text-ink/80 [text-shadow:0_1px_18px_rgba(8,9,9,0.95)]">
         {c.text}
       </p>
     </motion.div>
@@ -117,6 +117,10 @@ export default function MarketStory() {
         <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-bg/90 via-bg/25 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-bg to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-bg to-transparent" />
+
+        {/* text scrim */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-bg via-bg/80 to-transparent md:hidden" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(75%_65%_at_18%_88%,rgba(8,9,9,0.92)_0%,rgba(8,9,9,0.7)_40%,transparent_75%)] md:block" />
 
         <div className="container-premium absolute inset-x-0 top-28 flex items-center justify-between">
           <p className="text-[0.62rem] tracking-[0.4em] text-muted">

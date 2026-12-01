@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter, Noto_Serif_Telugu } from "next/font/google";
 import "./globals.css";
+
+const notoTelugu = Noto_Serif_Telugu({
+  subsets: ["telugu"],
+  weight: ["400", "500", "600"],
+  variable: "--font-noto-telugu",
+  display: "swap",
+});
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -35,7 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${cormorant.variable} ${inter.variable} bg-bg font-sans`}
+        className={`${cormorant.variable} ${inter.variable} ${notoTelugu.variable} bg-bg font-sans`}
       >
         {children}
       </body>

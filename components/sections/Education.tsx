@@ -121,6 +121,172 @@ const TOPICS: {
   },
 ];
 
+const posterBg =
+  "radial-gradient(60% 60% at 50% 45%, rgba(198,161,91,0.22), transparent 70%), linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)";
+
+function PlayDisc() {
+  return (
+    <span className="relative mx-auto grid h-24 w-24 place-items-center rounded-full border border-gold/60 text-champagne transition-transform duration-500 group-hover:scale-110">
+      <span
+        aria-hidden
+        className="absolute inset-0 animate-ping rounded-full border border-gold/40 [animation-duration:2.6s]"
+      />
+      <svg width="22" height="24" viewBox="0 0 11 12" fill="currentColor">
+        <path d="M0 0l11 6-11 6z" />
+      </svg>
+    </span>
+  );
+}
+
+function VideoShowcase() {
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const v = VIDEOS[active];
+
+  // No video IDs yet: a poster that opens the channel (never a broken embed).
+  if (!v) {
+    return (
+      <div className="grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:gap-14">
+        <Reveal>
+          <a
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative grid aspect-video place-items-center overflow-hidden border border-line bg-bg-2"
+            style={{
+              backgroundImage: posterBg,
+              backgroundSize: "auto, 40px 40px, 40px 40px",
+            }}
+          >
+            <span className="text-center">
+              <PlayDisc />
+              <span className="mt-8 block font-display text-3xl text-ink">
+                Watch on YouTube
+              </span>
+              <span className="mt-2 block text-[0.62rem] tracking-[0.35em] text-gold">
+                @WALLSTREET_TELUGU1
+              </span>
+            </span>
+          </a>
+        </Reveal>
+        <Reveal delay={0.15} className="flex flex-col justify-center">
+          <p className="font-display text-3xl leading-tight text-ink md:text-4xl">
+            Straight from the channel.
+          </p>
+          <p className="mt-4 max-w-sm text-[0.95rem] leading-7 text-muted">
+            Live trading sessions and educational videos, published on YouTube.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href={`${YOUTUBE_URL}?sub_confirmation=1`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shine relative inline-flex items-center overflow-hidden bg-linear-to-b from-champagne to-gold px-7 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-bg transition-transform duration-500 hover:-translate-y-0.5"
+            >
+              Subscribe on YouTube
+            </a>
+            <a
+              href={YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center border border-white/15 px-7 py-4 text-[0.68rem] uppercase tracking-[0.22em] text-ink transition-colors duration-500 hover:border-gold/60 hover:text-champagne"
+            >
+              Open channel ↗
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:gap-14">
+      <Reveal>
+        <div className="relative aspect-video overflow-hidden border border-line bg-bg-2">
+          {playing ? (
+            <iframe
+              key={v.id}
+              src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`}
+              title={v.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="absolute inset-0 h-full w-full"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPlaying(true)}
+              aria-label={`Play ${v.title}`}
+              className="group absolute inset-0 grid place-items-center"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover opacity-70 transition-opacity duration-500 group-hover:opacity-90"
+              />
+              <span className="absolute inset-0 bg-linear-to-t from-bg/80 via-transparent to-bg/30" />
+              <PlayDisc />
+            </button>
+          )}
+        </div>
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <p className="font-display text-2xl text-ink">{v.title}</p>
+          <a
+            href={`https://www.youtube.com/watch?v=${v.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 text-[0.62rem] tracking-[0.25em] text-gold transition-colors hover:text-champagne"
+          >
+            WATCH ON YOUTUBE ↗
+          </a>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.15}>
+        <ul className="border-t border-line">
+          {VIDEOS.map((x, i) => (
+            <li key={x.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  setActive(i);
+                  setPlaying(false);
+                }}
+                className={`group flex w-full items-center gap-4 border-b border-line py-4 text-left transition-colors ${active === i ? "bg-white/[0.02]" : "hover:bg-white/[0.02]"}`}
+              >
+                <span className="relative block aspect-video w-32 shrink-0 overflow-hidden border border-line">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+                <span
+                  className={`font-display text-lg leading-snug transition-colors ${active === i ? "text-champagne" : "text-ink group-hover:text-champagne"}`}
+                >
+                  {x.title}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={`${YOUTUBE_URL}?sub_confirmation=1`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-shine relative mt-8 inline-flex items-center overflow-hidden bg-linear-to-b from-champagne to-gold px-7 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-bg"
+        >
+          Subscribe on YouTube
+        </a>
+      </Reveal>
+    </div>
+  );
+}
+
 export default function Education() {
   const [active, setActive] = useState(0);
   const topic = TOPICS[active];
@@ -287,59 +453,15 @@ export default function Education() {
           </Reveal>
         </div>
 
-        {/* Videos (real ones only) */}
+        {/* Videos */}
         <div className="mt-20 lg:mt-28">
           <Reveal>
             <p className="text-[0.65rem] tracking-[0.35em] text-muted">
               LATEST VIDEOS
             </p>
           </Reveal>
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {VIDEOS.length > 0
-              ? VIDEOS.slice(0, 3).map((v, i) => (
-                  <Reveal key={v.id} delay={i * 0.1}>
-                    <a
-                      href={`https://www.youtube.com/watch?v=${v.id}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group block"
-                    >
-                      <div className="relative aspect-video overflow-hidden border border-line">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
-                          alt={v.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </div>
-                      <p className="mt-4 font-display text-xl text-ink transition-colors group-hover:text-champagne">
-                        {v.title}
-                      </p>
-                    </a>
-                  </Reveal>
-                ))
-              : [0, 1, 2].map((i) => (
-                  <Reveal key={i} delay={i * 0.1}>
-                    <div className="grid aspect-video place-items-center border border-dashed border-white/15">
-                      <div className="text-center">
-                        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-gold/40 text-gold">
-                          <svg
-                            width="12"
-                            height="13"
-                            viewBox="0 0 11 12"
-                            fill="currentColor"
-                          >
-                            <path d="M0 0l11 6-11 6z" />
-                          </svg>
-                        </span>
-                        <p className="mt-4 text-[0.6rem] tracking-[0.3em] text-muted">
-                          COMING SOON
-                        </p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
+          <div className="mt-6">
+            <VideoShowcase />
           </div>
         </div>
       </div>

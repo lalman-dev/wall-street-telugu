@@ -150,7 +150,7 @@ export default function Services() {
   }
 
   return (
-    <section id="services" className="relative py-24 lg:py-36">
+    <section id="services" className="relative overflow-x-clip py-24 lg:py-36">
       <div
         aria-hidden
         className="pointer-events-none absolute -left-[10%] top-[10%] h-[55vh] w-[55vh] rounded-full bg-gold/[0.06] blur-[150px]"

@@ -50,7 +50,7 @@ export default function Navbar() {
             <span className="grid h-8 w-8 place-items-center border border-gold/50 font-display text-base text-champagne">
               W
             </span>
-            <span className="text-[0.68rem] font-medium tracking-[0.34em] text-ink">
+            <span className="text-[0.62rem] font-medium tracking-[0.22em] text-ink sm:text-[0.68rem] sm:tracking-[0.34em]">
               WALL STREET <span className="text-gold">TELUGU</span>
             </span>
           </a>
@@ -108,7 +108,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-40 flex flex-col justify-center bg-bg/95 px-[var(--page-padding)] backdrop-blur-2xl xl:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-center overflow-hidden bg-bg/95 px-[var(--page-padding)] backdrop-blur-2xl xl:hidden"
           >
             <div className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-gold/15 blur-[110px]" />
             <ul className="relative space-y-2">

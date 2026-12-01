@@ -84,7 +84,7 @@ export default function Support() {
     `Hi, I'm ${form.name || "a visitor"}. I'm interested in: ${form.interest}. ${form.message}`.trim();
 
   return (
-    <section id="support" className="relative py-24 lg:py-36">
+    <section id="support" className="relative overflow-x-clip py-24 lg:py-36">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-[10%] top-[10%] h-[55vh] w-[55vh] rounded-full bg-gold/[0.06] blur-[150px]"

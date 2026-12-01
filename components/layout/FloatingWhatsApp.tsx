@@ -13,7 +13,7 @@ export default function FloatingWhatsApp() {
       initial={{ opacity: 0, y: 20, scale: 0.8 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: 1.8, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="group fixed bottom-5 right-5 z-50 flex items-center gap-3 md:bottom-8 md:right-8"
+      className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-50 flex items-center gap-3 md:bottom-8 md:right-8"
     >
       <span className="pointer-events-none hidden translate-x-2 border border-line bg-bg/90 px-4 py-2.5 text-[0.62rem] tracking-[0.25em] text-ink opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 md:block">
         CONNECT ON WHATSAPP

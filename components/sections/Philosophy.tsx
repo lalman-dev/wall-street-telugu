@@ -34,7 +34,10 @@ const PRINCIPLES = [
 
 export default function Philosophy() {
   return (
-    <section id="philosophy" className="relative py-24 lg:py-36">
+    <section
+      id="philosophy"
+      className="relative overflow-x-clip py-24 lg:py-36"
+    >
       <div
         aria-hidden
         className="pointer-events-none absolute -right-[10%] top-[20%] h-[55vh] w-[55vh] rounded-full bg-gold/[0.06] blur-[150px]"

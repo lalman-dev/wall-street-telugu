@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Eyebrow, MaskLine, Reveal } from "@/components/ui/Reveal";
+import { useLang } from "@/lib/i18n";
 import { VIDEOS, YOUTUBE_URL } from "@/lib/site";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -285,6 +286,7 @@ function VideoShowcase() {
 }
 
 export default function Education() {
+  const { t: tr } = useLang();
   const [active, setActive] = useState(0);
   const topic = TOPICS[active];
 
@@ -297,12 +299,12 @@ export default function Education() {
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <div>
             <Reveal>
-              <Eyebrow>Education &amp; Content</Eyebrow>
+              <Eyebrow>{tr("Education & Content", "ఎడ్యుకేషన్ & కంటెంట్")}</Eyebrow>
             </Reveal>
             <h2 className="mt-6 font-display text-[clamp(2.4rem,5vw,4.5rem)] font-medium leading-[1] tracking-[-0.015em] text-ink">
-              <MaskLine>Learn the markets,</MaskLine>
+              <MaskLine>{tr("Learn the markets,", "మార్కెట్‌ను నేర్చుకోండి,")}</MaskLine>
               <MaskLine delay={0.1} className="text-shimmer italic">
-                the disciplined way.
+                {tr("the disciplined way.", "క్రమశిక్షణతో.")}
               </MaskLine>
             </h2>
           </div>

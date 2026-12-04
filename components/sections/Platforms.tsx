@@ -3,33 +3,53 @@
 import { motion } from "framer-motion";
 import { Eyebrow, MaskLine, Reveal } from "@/components/ui/Reveal";
 import { INSTAGRAM_URL, TELEGRAM_URL, YOUTUBE_URL } from "@/lib/site";
+import { useLang } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const PLATFORMS = [
+type L = [string, string];
+
+const PLATFORMS: {
+  name: string;
+  handle: L;
+  text: L;
+  cta: L;
+  href: string;
+  live: boolean;
+  d: string;
+}[] = [
   {
     name: "YouTube",
-    handle: "@wallstreet_telugu1",
-    text: "Live trading sessions and educational videos.",
-    cta: "Watch Live Trading",
+    handle: ["@wallstreet_telugu1", "@wallstreet_telugu1"],
+    text: [
+      "Live trading sessions and educational videos.",
+      "లైవ్ ట్రేడింగ్ సెషన్స్, ఎడ్యుకేషనల్ వీడియోలు.",
+    ],
+    cta: ["Watch Live Trading", "లైవ్ ట్రేడింగ్ చూడండి"],
     href: YOUTUBE_URL,
     live: true,
     d: "M6 14a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z M20 18l10 6-10 6z",
   },
   {
     name: "Telegram",
-    handle: "Free community + VIP group",
-    text: "Market updates, discussions and live sessions in the free community, with a VIP group for premium setups.",
-    cta: "Join Free Telegram",
+    handle: ["Free community + VIP group", "ఉచిత కమ్యూనిటీ + VIP గ్రూప్"],
+    text: [
+      "Market updates, discussions and live sessions in the free community, with a VIP group for premium setups.",
+      "ఉచిత కమ్యూనిటీలో మార్కెట్ అప్‌డేట్స్, చర్చలు, లైవ్ సెషన్స్; ప్రీమియం సెటప్స్ కోసం VIP గ్రూప్.",
+    ],
+    cta: ["Join Free Telegram", "ఉచిత టెలిగ్రామ్‌లో చేరండి"],
     href: TELEGRAM_URL,
     live: false,
     d: "M42 8L6 22l10 4 3 12 6-7 9 7z M16 26L42 8",
   },
   {
     name: "Instagram",
-    handle: "@wallstreet_telugu1",
-    text: "Trading updates, the personal journey and educational content.",
-    cta: "Follow on Instagram",
+    handle: ["@wallstreet_telugu1", "@wallstreet_telugu1"],
+    text: [
+      "Trading updates, the personal journey and educational content.",
+      "ట్రేడింగ్ అప్‌డేట్స్, వ్యక్తిగత ప్రయాణం, ఎడ్యుకేషనల్ కంటెంట్.",
+    ],
+    cta: ["Follow on Instagram", "ఇన్‌స్టాగ్రామ్‌లో ఫాలో అవ్వండి"],
     href: INSTAGRAM_URL,
     live: false,
     d: "M12 6h24a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z M24 17a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M35 13h.01",
@@ -37,6 +57,8 @@ const PLATFORMS = [
 ];
 
 export default function Platforms() {
+  const { t } = useLang();
+
   return (
     <section
       id="platforms"
@@ -44,12 +66,14 @@ export default function Platforms() {
     >
       <div className="container-premium">
         <Reveal>
-          <Eyebrow>Platforms</Eyebrow>
+          <Eyebrow>{t("Platforms", "ప్లాట్‌ఫామ్స్")}</Eyebrow>
         </Reveal>
         <h2 className="mt-6 font-display text-[clamp(2.4rem,5vw,4.5rem)] font-medium leading-[1] tracking-[-0.015em] text-ink">
-          <MaskLine>Follow the journey.</MaskLine>
+          <MaskLine>
+            {t("Follow the journey.", "ప్రయాణాన్ని ఫాలో అవ్వండి.")}
+          </MaskLine>
           <MaskLine delay={0.1} className="text-shimmer italic">
-            Join where you prefer.
+            {t("Join where you prefer.", "మీకు నచ్చిన చోట చేరండి.")}
           </MaskLine>
         </h2>
 
@@ -90,7 +114,7 @@ export default function Platforms() {
                   }}
                 />
               </svg>
-              <div className="relative mt-8 flex items-center gap-4">
+              <div className="relative mt-8 flex flex-wrap items-center gap-4">
                 <h3 className="font-display text-4xl text-ink">{p.name}</h3>
                 {p.live && (
                   <span className="flex items-center gap-2 border border-gold/40 px-2.5 py-1 text-[0.55rem] tracking-[0.3em] text-gold">
@@ -98,29 +122,30 @@ export default function Platforms() {
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-70" />
                       <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold" />
                     </span>
-                    NY SESSION
+                    {t("NY SESSION", "NY సెషన్")}
                   </span>
                 )}
               </div>
               <p className="relative mt-2 text-[0.65rem] tracking-[0.25em] text-gold">
-                {p.handle}
+                {t(...p.handle)}
               </p>
               <p className="relative mt-5 flex-1 text-[0.95rem] leading-7 text-muted">
-                {p.text}
+                {t(...p.text)}
               </p>
               <a
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-shine group/btn relative mt-10 inline-flex items-center justify-between overflow-hidden border border-gold/40 px-6 py-4 text-[0.68rem] uppercase tracking-[0.22em] text-champagne transition-colors duration-500 hover:bg-gold hover:text-bg"
+                className="btn-shine group/btn relative mt-10 inline-flex items-center justify-between gap-3 overflow-hidden border border-gold/40 px-6 py-4 text-[0.68rem] uppercase tracking-[0.22em] text-champagne transition-colors duration-500 hover:bg-gold hover:text-bg"
               >
-                {p.cta}
+                {t(...p.cta)}
                 <svg
                   width="16"
                   height="10"
                   viewBox="0 0 16 10"
                   fill="none"
-                  className="transition-transform duration-500 group-hover/btn:translate-x-1"
+                  aria-hidden
+                  className="shrink-0 transition-transform duration-500 group-hover/btn:translate-x-1"
                 >
                   <path
                     d="M0 5h14M10 1l4 4-4 4"

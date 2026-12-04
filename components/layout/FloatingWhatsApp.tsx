@@ -2,21 +2,28 @@
 
 import { motion } from "framer-motion";
 import { waLink } from "@/lib/site";
+import { useLang } from "@/lib/i18n";
 
 export default function FloatingWhatsApp() {
+  const { t } = useLang();
   return (
     <motion.a
-      href={waLink("Hi, I found you through the website and have a question.")}
+      href={waLink(
+        t(
+          "Hi, I found you through the website and have a question.",
+          "హాయ్, వెబ్‌సైట్ ద్వారా మీ గురించి తెలిసింది. నాకు ఒక ప్రశ్న ఉంది.",
+        ),
+      )}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Connect on WhatsApp"
+      aria-label={t("Connect on WhatsApp", "WhatsApp లో మాట్లాడండి")}
       initial={{ opacity: 0, y: 20, scale: 0.8 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: 1.8, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-50 flex items-center gap-3 md:bottom-8 md:right-8"
     >
       <span className="pointer-events-none hidden translate-x-2 border border-line bg-bg/90 px-4 py-2.5 text-[0.62rem] tracking-[0.25em] text-ink opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 md:block">
-        CONNECT ON WHATSAPP
+        {t("CONNECT ON WHATSAPP", "WhatsApp లో మాట్లాడండి")}
       </span>
       <span className="relative grid h-14 w-14 place-items-center rounded-full bg-linear-to-b from-champagne to-gold text-bg shadow-[0_10px_40px_-10px_rgba(198,161,91,0.6)] transition-transform duration-500 group-hover:scale-110">
         <span

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Eyebrow, MaskLine, Reveal } from "@/components/ui/Reveal";
+import { useLang } from "@/lib/i18n";
 import { TELEGRAM_URL } from "@/lib/site";
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -48,6 +49,7 @@ const BOKEH = [
 ];
 
 export default function Community() {
+  const { t: tr } = useLang();
   const [photo, setPhoto] = useState<"unknown" | "ok" | "none">("unknown");
 
   return (
@@ -157,14 +159,14 @@ export default function Community() {
       {/* Content */}
       <div className="container-premium flex min-h-[88svh] flex-col items-center justify-center py-32 text-center">
         <Reveal className="flex justify-center">
-          <Eyebrow>Community</Eyebrow>
+          <Eyebrow>{tr("Community", "కమ్యూనిటీ")}</Eyebrow>
         </Reveal>
 
         <h2 className="mt-8 max-w-4xl font-display text-[clamp(2.4rem,5.6vw,5.25rem)] font-medium leading-[1.02] tracking-[-0.015em] text-ink">
-          <MaskLine>Your journey in the markets</MaskLine>
-          <MaskLine delay={0.1}>starts with the right</MaskLine>
+          <MaskLine>{tr("Your journey in the markets", "మార్కెట్‌లో మీ ప్రయాణం")}</MaskLine>
+          <MaskLine delay={0.1}>{tr("starts with the right", "సరైన మైండ్‌సెట్‌తో")}</MaskLine>
           <MaskLine delay={0.2} className="text-shimmer italic">
-            mindset.
+            {tr("mindset.", "మొదలవుతుంది.")}
           </MaskLine>
         </h2>
 
@@ -173,8 +175,7 @@ export default function Community() {
           className="mt-8 max-w-md text-[0.98rem] leading-8 text-muted"
         >
           <p>
-            Follow along, keep learning, and explore the content, one
-            disciplined step at a time.
+            {tr("Follow along, keep learning, and explore the content, one disciplined step at a time.", "ఫాలో అవ్వండి, నేర్చుకుంటూ ఉండండి, క్రమశిక్షణతో ఒక్కో అడుగు ముందుకు వేయండి.")}
           </p>
         </Reveal>
 
@@ -190,7 +191,7 @@ export default function Community() {
               rel="noopener noreferrer"
               className="btn-shine group relative inline-flex items-center gap-4 overflow-hidden bg-linear-to-b from-champagne to-gold px-10 py-5 text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-bg transition-transform duration-500 hover:-translate-y-0.5"
             >
-              Join the Free Telegram Community
+              {tr("Join the Free Telegram Community", "ఉచిత టెలిగ్రామ్ కమ్యూనిటీలో చేరండి")}
               <svg
                 width="16"
                 height="10"

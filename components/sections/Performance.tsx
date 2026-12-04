@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Eyebrow, MaskLine, Reveal } from "@/components/ui/Reveal";
+import { useLang } from "@/lib/i18n";
 import ImageSlot from "@/components/ui/ImageSlot";
 import { MockPnl, MockTrades, MockStatement } from "@/components/ui/Mocks";
 
@@ -151,6 +152,7 @@ const PROOFS = [
 ];
 
 export default function Performance() {
+  const { t: tr } = useLang();
   const [range, setRange] = useState(3);
   const [hover, setHover] = useState<number | null>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -211,12 +213,12 @@ export default function Performance() {
     >
       <div className="container-premium">
         <Reveal>
-          <Eyebrow>Performance</Eyebrow>
+          <Eyebrow>{tr("Performance", "ఫలితాలు")}</Eyebrow>
         </Reveal>
         <h2 className="mt-6 font-display text-[clamp(2.4rem,5vw,4.5rem)] font-medium leading-[1] tracking-[-0.015em] text-ink">
-          <MaskLine>Results, shown plainly.</MaskLine>
+          <MaskLine>{tr("Results, shown plainly.", "ఫలితాలు, స్పష్టంగా.")}</MaskLine>
           <MaskLine delay={0.1} className="text-shimmer italic">
-            Wins and losses.
+            {tr("Wins and losses.", "లాభాలు, నష్టాలు.")}
           </MaskLine>
         </h2>
 
@@ -226,13 +228,10 @@ export default function Performance() {
           className="mt-10 max-w-3xl border-l border-gold/60 bg-gold/[0.04] px-6 py-5"
         >
           <p className="text-[0.62rem] font-medium tracking-[0.3em] text-gold">
-            HISTORICAL PERFORMANCE ONLY
+            {tr("HISTORICAL PERFORMANCE ONLY", "గత ఫలితాలు మాత్రమే")}
           </p>
           <p className="mt-3 text-sm leading-7 text-muted">
-            Past results do not guarantee or predict future returns. Trading
-            leveraged products carries a high risk of loss, including the loss
-            of all capital. The chart, monthly bars and trade log below use
-            illustrative demo data until verified statements are connected.
+            {tr("Past results do not guarantee or predict future returns. Trading leveraged products carries a high risk of loss, including the loss of all capital. The chart, monthly bars and trade log below use illustrative demo data until verified statements are connected.", "గత ఫలితాలు భవిష్యత్ రాబడికి హామీ కాదు, ఊహించడానికి కూడా సరిపోవు. లెవరేజ్డ్ ప్రొడక్ట్స్ ట్రేడింగ్‌లో మొత్తం క్యాపిటల్ కోల్పోయే ప్రమాదంతో సహా అధిక రిస్క్ ఉంటుంది. కింద ఉన్న చార్ట్, మంత్లీ బార్స్, ట్రేడ్ లాగ్‌లో ధృవీకరించిన స్టేట్‌మెంట్స్ కనెక్ట్ చేసే వరకు ఉదాహరణ డెమో డేటా ఉపయోగించాం.")}
           </p>
         </Reveal>
 

@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Noto_Serif_Telugu } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Inter,
+  Noto_Sans_Telugu,
+  Noto_Serif_Telugu,
+} from "next/font/google";
 import "./globals.css";
-
-const notoTelugu = Noto_Serif_Telugu({
-  subsets: ["telugu"],
-  weight: ["400", "500", "600"],
-  variable: "--font-noto-telugu",
-  display: "swap",
-});
+import { Suspense } from "react";
+import LangShell from "@/components/layout/LangShell";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -21,6 +21,23 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+});
+
+// Telugu fonts only download when Telugu text is actually on screen.
+const notoSerifTelugu = Noto_Serif_Telugu({
+  subsets: ["telugu"],
+  weight: ["400", "500", "600"],
+  variable: "--font-noto-telugu",
+  display: "swap",
+  preload: false,
+});
+
+const notoSansTelugu = Noto_Sans_Telugu({
+  subsets: ["telugu"],
+  weight: ["400", "500", "600"],
+  variable: "--font-noto-sans-telugu",
+  display: "swap",
+  preload: false,
 });
 
 const SITE_URL = "https://wall-street-telugu1.vercel.app";
@@ -60,9 +77,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${cormorant.variable} ${inter.variable} ${notoTelugu.variable} bg-bg font-sans`}
+        className={`${cormorant.variable} ${inter.variable} ${notoSerifTelugu.variable} ${notoSansTelugu.variable} bg-bg font-sans`}
       >
-        {children}
+        <Suspense fallback={<div className="min-h-screen bg-bg" />}>
+          <LangShell>{children}</LangShell>
+        </Suspense>
       </body>
     </html>
   );

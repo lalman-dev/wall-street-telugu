@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Eyebrow, MaskLine, Reveal } from "@/components/ui/Reveal";
+import { useLang } from "@/lib/i18n";
 import { SUPPORT_EMAIL, TELEGRAM_URL, waLink } from "@/lib/site";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -49,6 +50,7 @@ const field =
 const label = "text-[0.6rem] tracking-[0.3em] text-muted uppercase";
 
 export default function Support() {
+  const { t: tr } = useLang();
   const [open, setOpen] = useState<number | null>(0);
   const [form, setForm] = useState({
     name: "",
@@ -93,12 +95,12 @@ export default function Support() {
         {/* Left: support + FAQ */}
         <div>
           <Reveal>
-            <Eyebrow>Support</Eyebrow>
+            <Eyebrow>{tr("Support", "సపోర్ట్")}</Eyebrow>
           </Reveal>
           <h2 className="mt-6 font-display text-[clamp(2.4rem,4.6vw,4.25rem)] font-medium leading-[1] tracking-[-0.015em] text-ink">
-            <MaskLine>Questions?</MaskLine>
+            <MaskLine>{tr("Questions?", "ప్రశ్నలు ఉన్నాయా?")}</MaskLine>
             <MaskLine delay={0.1} className="text-shimmer italic">
-              We are here.
+              {tr("We are here.", "మేమున్నాం.")}
             </MaskLine>
           </h2>
 
